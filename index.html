@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addis Ababa City Administration Grade 8 Regional Mathematics Exam</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for high-fidelity LaTeX formatting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white shadow-md py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-white/10 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-calculator text-2xl text-yellow-400"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg md:text-xl tracking-wide uppercase text-yellow-300">Addis Ababa Education Bureau</h1>
+                    <p class="text-xs text-slate-300 font-medium">Grade 8 Regional Model Mathematics Examination Assessment</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="narrator-control" class="hidden flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20 text-xs">
+                    <i class="fa-solid fa-volume-high text-yellow-300 animate-pulse"></i>
+                    <span class="font-semibold text-slate-200">UK Golden Voice Narrator Ready</span>
+                </div>
+                <div class="text-right hidden sm:block" id="candidate-badge">
+                    <!-- Dynamic details -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTROLLER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col justify-start">
+        
+        <!-- STEP 1: REGISTRATION SCREEN -->
+        <section id="screen-registration" class="w-full max-w-2xl mx-auto my-auto bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden transform transition-all">
+            <div class="bg-gradient-to-br from-blue-800 to-indigo-900 p-8 text-white relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+                <div class="absolute -left-10 -top-10 w-36 h-36 bg-yellow-400/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10">
+                    <span class="bg-yellow-400/20 text-yellow-300 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wider">REGIONAL PORTAL</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-3">Welcome Examinee</h2>
+                    <p class="text-sm text-slate-300 mt-2">Please log your credentials before initiating your regional math mock assessment.</p>
+                </div>
+            </div>
+
+            <form id="registration-form" class="p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-user-graduate mr-1.5 text-blue-600"></i> Full Name <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="student-name" required placeholder="Enter your full name" 
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition outline-none text-slate-800 font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-id-card mr-1.5 text-blue-600"></i> Roll / ID Number <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="student-id" required placeholder="Addis Ababa Regional ID" 
+                               class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition outline-none text-slate-800 font-semibold tracking-wider">
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Rules &amp; Framework Instructions:
+                    </h4>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-5">
+                        <li>The mock includes <strong class="text-slate-800">60 rigorous multiple-choice items</strong>.</li>
+                        <li>Approximately 20% cover foundational prerequisites (Grade 7 framework) and 80% focus strictly on Grade 8 core syllabus domains.</li>
+                        <li>Calculators and external aids are prohibited. Scratch pads are advised.</li>
+                        <li>Instant analysis and dual English-Amharic explanations are presented dynamically on submission of each response.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold rounded-2xl shadow-lg hover:shadow-indigo-500/20 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2 text-lg">
+                    <span>Initialize Mock Assessment</span>
+                    <i class="fa-solid fa-circle-play"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- STEP 2: QUIZ WORKSPACE -->
+        <section id="screen-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-start my-auto">
+            
+            <!-- LEFT PANEL: GRID NAVIGATOR -->
+            <div class="lg:col-span-4 bg-white p-5 rounded-2xl shadow-md border border-slate-100 flex flex-col gap-4 lg:sticky lg:top-24">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm md:text-base">
+                            <i class="fa-solid fa-list-check text-blue-600"></i> Matrix Navigation
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Track and jump between questions instantly</p>
+                    </div>
+                    <span class="bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-lg text-xs" id="progress-text">0 / 60</span>
+                </div>
+
+                <!-- PROGRESS BAR -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar-fill" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- COMPREHENSIVE 60-GRID -->
+                <div class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 xl:grid-cols-8 gap-1.5 max-h-[280px] lg:max-h-[380px] overflow-y-auto pr-1 custom-scrollbar" id="question-navigator-grid">
+                    <!-- Loop generation dynamic -->
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-[10px] sm:text-xs">
+                    <div class="flex items-center gap-1.5 text-slate-600">
+                        <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-200 inline-block"></span>
+                        <span>Unvisited</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-600">
+                        <span class="w-3.5 h-3.5 rounded-md bg-blue-100 border-2 border-blue-600 inline-block"></span>
+                        <span>Current</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-600">
+                        <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+                        <span>Correct / Solved</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-600">
+                        <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span>
+                        <span>Wrong / Logged</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: INTERACTIVE CARD AND WORKSPACE -->
+            <div class="lg:col-span-8 space-y-4">
+                
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-100 flex flex-col gap-6 relative">
+                    <!-- Focus Category Ribbon -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="bg-indigo-50 text-indigo-700 text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider" id="question-category">
+                                Category Domain
+                            </span>
+                        </div>
+                        <div class="flex gap-2 w-full sm:w-auto justify-end">
+                            <button id="btn-audio-speak" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition border border-slate-200">
+                                <i class="fa-solid fa-volume-high text-indigo-600"></i>
+                                <span>Speak (UK Acc.)</span>
+                            </button>
+                            <button id="btn-audio-stop" class="hidden flex items-center gap-1 px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                                <i class="fa-solid fa-stop"></i>
+                                <span>Mute</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Context Display -->
+                    <div class="space-y-4">
+                        <h2 class="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                            Question <span id="question-display-number">1</span> of 60
+                        </h2>
+                        <div class="text-slate-800 font-semibold text-base md:text-lg leading-relaxed pt-1" id="question-text">
+                            <!-- Dynamic Question -->
+                        </div>
+                    </div>
+
+                    <!-- Multiple Choice Container -->
+                    <div class="grid grid-cols-1 gap-3.5" id="options-container">
+                        <!-- Dynamic Buttons -->
+                    </div>
+
+                    <!-- Explanation Context (Hidden until answered) -->
+                    <div id="explanation-box" class="hidden bg-slate-50 border border-slate-200/80 rounded-2xl p-6 space-y-4 transition-all duration-300">
+                        <div class="flex items-center gap-2 text-indigo-800">
+                            <i class="fa-solid fa-circle-info text-lg"></i>
+                            <h4 class="font-bold text-sm uppercase tracking-wide">Detailed Diagnostics &amp; Explanations</h4>
+                        </div>
+                        
+                        <div class="space-y-4 divide-y divide-slate-200/60">
+                            <!-- English Explanation -->
+                            <div class="pt-1">
+                                <div class="flex items-center gap-1.5 text-xs text-indigo-600 font-bold uppercase mb-1.5">
+                                    <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-[10px]">EN</span> English Analysis
+                                </div>
+                                <p id="exp-en" class="text-slate-600 text-sm leading-relaxed font-medium">
+                                    <!-- Dynamic text -->
+                                </p>
+                            </div>
+                            
+                            <!-- Amharic Explanation -->
+                            <div class="pt-4">
+                                <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-bold uppercase mb-1.5">
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-[10px] text-emerald-700">AM</span> የአማርኛ ማብራሪያ
+                                </div>
+                                <p id="exp-am" class="text-slate-700 text-sm leading-relaxed font-medium">
+                                    <!-- Dynamic text -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Controls -->
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                        <button id="btn-quiz-back" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition flex items-center gap-2">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <span>Previous</span>
+                        </button>
+                        <button id="btn-quiz-skip" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition flex items-center gap-2 shadow-sm shadow-blue-500/10">
+                            <span id="btn-quiz-skip-text">Skip Question</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Submit Trigger (Floating block for better noticeability on smaller viewports) -->
+                <div class="bg-gradient-to-r from-yellow-500/10 via-amber-500/10 to-orange-500/10 border border-amber-200/60 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <div class="text-center sm:text-left">
+                        <h4 class="font-bold text-amber-800 text-xs sm:text-sm">Ready to wrap up?</h4>
+                        <p class="text-[11px] text-amber-700">You can submit your exam at any point for comprehensive regional evaluations.</p>
+                    </div>
+                    <button id="btn-quiz-trigger-submit" class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg hover:shadow-rose-600/20">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>Submit Examination</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: HIGH FIDELITY DIAGNOSTICS & SUMMARY DASHBOARD -->
+        <section id="screen-results" class="hidden w-full max-w-5xl mx-auto space-y-6">
+            
+            <!-- EXAM HIGHLIGHT CARD -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-100 grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                
+                <div class="md:col-span-4 text-center md:border-r border-slate-100 md:pr-8 py-4">
+                    <h3 class="text-sm font-extrabold text-slate-400 uppercase tracking-widest">Aggregate Rating</h3>
+                    <div class="relative inline-flex items-center justify-center mt-4">
+                        <svg class="w-32 h-32 transform -rotate-90">
+                            <circle cx="64" cy="64" r="56" stroke-width="8" stroke="#f1f5f9" fill="transparent" />
+                            <circle cx="64" cy="64" r="56" stroke-width="8" id="svg-score-circle" stroke-dasharray="351.8" stroke-dashoffset="351.8" stroke-linecap="round" fill="transparent" class="transition-all duration-1000" />
+                        </svg>
+                        <div class="absolute text-center">
+                            <span class="text-3xl font-extrabold text-slate-800" id="results-score-count">0</span>
+                            <span class="text-xs text-slate-500 block">out of 60</span>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide inline-block" id="results-perf-badge">Performance</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-8 space-y-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-800">Regional Exam Evaluation Sheet</h2>
+                        <p class="text-slate-500 text-sm mt-1">Certified digital diagnostics calculated automatically on behalf of the Addis Ababa Education Bureau.</p>
+                    </div>
+
+                    <!-- Meta specs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Candidate Name</span>
+                            <span class="font-extrabold text-slate-800 text-sm" id="badge-res-name">Not recorded</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Roll / Registration Reference</span>
+                            <span class="font-extrabold text-slate-800 text-sm" id="badge-res-id">Not recorded</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Completion Accuracy</span>
+                            <span class="font-extrabold text-slate-800 text-sm" id="badge-res-accuracy">0%</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-150">
+                            <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Verified Date</span>
+                            <span class="font-extrabold text-slate-800 text-sm" id="badge-res-date">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Transmission Action Button -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button id="btn-results-email" class="flex-grow py-3 px-6 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold rounded-xl transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 active:scale-[0.99]">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Transmit Score to Teacher (mesayferedegn2@gmail.com)</span>
+                        </button>
+                        <button id="btn-results-reset" class="py-3 px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Restart Exam</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CURRICULUM TOPICS TRACKING METRICS -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-slate-100 space-y-4">
+                <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-blue-600"></i> Domain Analysis &amp; Competency Mapping
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="domain-competency-container">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+
+            <!-- COMPREHENSIVE QUESTION BY QUESTION REVIEW SHEET -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-spell-check text-blue-600"></i> Comprehensive Exam Key &amp; Audit Log
+                    </h3>
+                    <span class="text-xs text-indigo-600 font-semibold uppercase tracking-wider">All 60 Items Displayed Below</span>
+                </div>
+
+                <div class="space-y-4" id="detailed-audit-review-container">
+                    <!-- Loop through all 60 dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden transform scale-95 transition-all duration-350 p-6 space-y-6">
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="p-3 bg-rose-50 rounded-2xl">
+                    <i class="fa-solid fa-circle-exclamation text-xl"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-800">Finalize Examination?</h3>
+            </div>
+            
+            <div class="space-y-3">
+                <p class="text-slate-600 text-sm leading-relaxed" id="modal-confirm-body-text">
+                    You are attempting to lock down your regional responses. 
+                </p>
+                <div class="bg-slate-50 border border-slate-150 p-3 rounded-xl text-xs text-slate-500 space-y-1.5" id="modal-unanswered-warning">
+                    <!-- Warnings if incomplete -->
+                </div>
+            </div>
+
+            <div class="flex gap-3 justify-end">
+                <button id="btn-modal-cancel" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Keep Writing
+                </button>
+                <button id="btn-modal-confirm" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-rose-600/10">
+                    <span>Lock Answers</span>
+                    <i class="fa-solid fa-lock"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GENERAL DIALOG OVERLAY (REPLACES BROWSER ALERTS) -->
+    <div id="modal-alert" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl p-6 text-center space-y-4">
+            <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center" id="alert-icon-container">
+                <!-- Dynamic Icon -->
+            </div>
+            <div>
+                <h3 class="font-extrabold text-slate-800 text-lg" id="alert-title">Notice</h3>
+                <p class="text-slate-500 text-xs mt-2" id="alert-message">Something requires your action.</p>
+            </div>
+            <button id="btn-alert-close" class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition">
+                Acknowledge
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-100 border-t border-slate-200 text-slate-500 text-xs py-4 px-6 text-center mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div>
+                © 2026 Addis Ababa Education Bureau. All regional assessments under mock guidelines.
+            </div>
+            <div class="flex gap-4">
+                <span class="hover:text-slate-800 font-medium">Grade 8 Curriculum Standards</span>
+                <span class="hover:text-slate-800 font-medium">Regional Assessment Portal</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP CONTROLLER STATE & CORE SCRIPT -->
+    <script>
+        // DOMAIN DATABASE (ALL 60 COMPREHENSIVE EXAM ITEMS)
+        const EXAM_ITEMS = [
+            {
+                id: 1,
+                domain: "Grade 7 Prerequisites: Number Systems",
+                question: "Which of the following numbers is an irrational number?",
+                options: {
+                    A: "0.333...",
+                    B: "\\sqrt{16}",
+                    C: "\\sqrt{7}",
+                    D: "-4/5"
+                },
+                key: "C",
+                exp_en: "\\sqrt{7} cannot be expressed as a simple ratio of integers since 7 is not a perfect square. Thus, its decimal expansion is non-repeating and infinite, defining it as an irrational number. Other options represent standard rational fractions ($0.333... = 1/3$, $\\sqrt{16} = 4$, $-4/5$).",
+                exp_am: "\\sqrt{7} ፍፁም ስኩዌር ስላልሆነ እንደ ሁለት ሙሉ ቁጥሮች ድርሻ መገለጽ አይችልም። አስርዮሽ ውክልናው ማብቂያና መደጋገም የሌለው በመሆኑ ኢ-አልባ (irrational) ቁጥር ነው። ሌሎች አማራጮች ተራ ክፍልፋዮች ናቸው ($0.333... = 1/3$፣ $\\sqrt{16} = 4$፣ $-4/5$)።"
+            },
+            {
+                id: 2,
+                domain: "Grade 7 Prerequisites: LCM/GCD Operations",
+                question: "What is the least common multiple (LCM) of 12, 18, and 30?",
+                options: {
+                    A: "6",
+                    B: "90",
+                    C: "180",
+                    D: "360"
+                },
+                key: "C",
+                exp_en: "To find the least common multiple, determine the prime factorizations: $12 = 2^2 \\times 3$, $18 = 2 \\times 3^2$, $30 = 2 \\times 3 \\times 5$. Taking the highest powers of all prime factors, LCM = $2^2 \\times 3^2 \\times 5 = 4 \\times 9 \\times 5 = 180$.",
+                exp_am: "ትንሹን የጋራ ብዜት ለማግኘት የእያንዳንዱን ቁጥር ዋና በትርፋዮች (prime factors) እናውጣ፡ $12 = 2^2 \\times 3$፣ $18 = 2 \\times 3^2$፣ $30 = 2 \\times 3 \\times 5$። ከፍተኛውን அடுக்கு የያዙትን ስናባዛ LCM = $2^2 \\times 3^2 \\times 5 = 4 \\times 9 \\times 5 = 180$ ይሆናል።"
+            },
+            {
+                id: 3,
+                domain: "Grade 7 Prerequisites: Algebraic Expressions",
+                question: "Simplify the algebraic expression: $4(2x-3)-3(x+5).$",
+                options: {
+                    A: "5x - 27",
+                    B: "5x - 2",
+                    C: "5x + 3",
+                    D: "8x - 27"
+                },
+                key: "A",
+                exp_en: "Distribute across the groups: $4(2x-3) - 3(x+5) = 8x - 12 - 3x - 15$. Grouping like terms yields $(8x - 3x) + (-12 - 15) = 5x - 27$.",
+                exp_am: "ውሎችን እናከፋፍል፡ $4(2x-3) - 3(x+5) = 8x - 12 - 3x - 15$። ተመሳሳይ ውሎችን ስናቀናጅ $(8x - 3x) + (-12 - 15) = 5x - 27$ እናገኛለን።"
+            },
+            {
+                id: 4,
+                domain: "Grade 7 Prerequisites: Linear Equations",
+                question: "Solve the linear equation for $x$: $3x/4 - 2 = 7.$",
+                options: {
+                    A: "x = 6",
+                    B: "x = 9",
+                    C: "x = 12",
+                    D: "x = 16"
+                },
+                key: "C",
+                exp_en: "Isolate the variable term: Add $2$ to both sides, giving $3x/4 = 9$. Multiply both sides by $4$, resulting in $3x = 36$. Dividing by $3$ yields $x = 12$.",
+                exp_am: "ተለዋዋጩን ለብቻው ለማውጣት በመጀመሪያ በሁለቱም በኩል $2$ እንደምር፡ $3x/4 = 9$። በመቀጠል ሁለቱንም በ $4$ እናባዛ፡ $3x = 36$። በ $3$ ስናካፍል $x = 12$ እናገኛለን።"
+            },
+            {
+                id: 5,
+                domain: "Grade 7 Prerequisites: Ratio & Proportions",
+                question: "If the ratio of two numbers is $3:5$ and their sum is $120$, what is the value of the smaller number?",
+                options: {
+                    A: "45",
+                    B: "75",
+                    C: "40",
+                    D: "36"
+                },
+                key: "A",
+                exp_en: "The total ratio parts sum to $3 + 5 = 8$. The value per ratio unit is $120 / 8 = 15$. The smaller number is represented by $3$ parts: $3 \\times 15 = 45$.",
+                exp_am: "የንፅፅር ክፍሎች ድምር $3 + 5 = 8$ ነው። የአንድ ክፍል እሴት = $120 / 8 = 15$። ትንሹ ቁጥር በ $3$ ክፍሎች ስለሚወከል፡ $3 \\times 15 = 45$ ይሆናል።"
+            },
+            {
+                id: 6,
+                domain: "Grade 7 Prerequisites: Commercial Mathematics",
+                question: "A shopkeeper buys a jacket for $800$ ETB and sells it making a profit of $15\\%$. What is the selling price?",
+                options: {
+                    A: "815 ETB",
+                    B: "920 ETB",
+                    C: "950 ETB",
+                    D: "120 ETB"
+                },
+                key: "B",
+                exp_en: "First calculate the net profit value: $15\\%$ of $800 = 0.15 \\times 800 = 120$ ETB. Selling price is Cost Price + Profit = $800 + 120 = 920$ ETB.",
+                exp_am: "መጀመሪያ ትርፉን በብር እንፈልግ፡ $15\\%$ የ $800 = 0.15 \\times 800 = 120$ ብር። የመሸጫ ዋጋ = የመግዣ ዋጋ + ትርፍ = $800 + 120 = 920$ ብር።"
+            },
+            {
+                id: 7,
+                domain: "Grade 7 Prerequisites: Linear Inequalities",
+                question: "What is the solution set of the linear inequality $-2x+7 \\le 1$ over the set of integers?",
+                options: {
+                    A: "\\{x : x \\le 3\\}",
+                    B: "\\{x : x \\ge 3\\}",
+                    C: "\\{x : x \\ge -3\\}",
+                    D: "\\{x : x \\le -3\\}"
+                },
+                key: "B",
+                exp_en: "Isolate terms: Subtract $7$ from both sides, yielding $-2x \\le -6$. Divide by $-2$ and reverse the inequality sign because of the negative multiplier, yielding $x \\ge 3$. Over integers: $\\{x : x \\ge 3\\}$.",
+                exp_am: "ለመፍታት፡ ከሁለቱም በኩል $7$ እንቀንስ፡ $-2x \\le -6$። ለቀነሰ ቁጥር ስናካፍል ምልክቱ ስለሚቀየር ለ $-2$ ስናካፍል $x \\ge 3$ እናገኛለን። በሙሉ ቁጥር፡ $\\{x : x \\ge 3\\}$።"
+            },
+            {
+                id: 8,
+                domain: "Grade 7 Prerequisites: Percentages & Classes",
+                question: "In a class of 40 students, $60\\%$ are girls. How many boys are there in the class?",
+                options: {
+                    A: "16",
+                    B: "24",
+                    C: "14",
+                    D: "20"
+                },
+                key: "A",
+                exp_en: "The percentage of boys is $100\\% - 60\\% = 40\\%$. The number of boys is $40\\%$ of $40 = 0.40 \\times 40 = 16$ boys.",
+                exp_am: "የወንዶች መቶኛ $100\\% - 60\\% = 40\\%$ ነው። የወንዶች ብዛት = $40\\%$ የ $40 = 0.40 \\times 40 = 16$ ይሆናል።"
+            },
+            {
+                id: 9,
+                domain: "Grade 7 Prerequisites: Geometric Measurements",
+                question: "The diameter of a circular running track in Addis Ababa is 14 meters. Find its circumference. (Use $\\pi = 22/7$)",
+                options: {
+                    A: "44 meters",
+                    B: "88 meters",
+                    C: "154 meters",
+                    D: "22 meters"
+                },
+                key: "A",
+                exp_en: "The formula for the circumference of a circle is $C = \\pi d$. Substituting the values: $C = (22/7) \\times 14 = 22 \\times 2 = 44$ meters.",
+                exp_am: "የክብ ዙሪያ ቀመር $C = \\pi d$ ነው። እሴቶቹን ስንተካ፡ $C = (22/7) \\times 14 = 22 \\times 2 = 44$ ሜትር ይሆናል።"
+            },
+            {
+                id: 10,
+                domain: "Grade 7 Prerequisites: Angle Relationships",
+                question: "What is the measure of an angle if it is exactly $20^{\\circ}$ less than its supplementary angle?",
+                options: {
+                    A: "70^{\\circ}",
+                    B: "80^{\\circ}",
+                    C: "100^{\\circ}",
+                    D: "35^{\\circ}"
+                },
+                key: "B",
+                exp_en: "Let the supplementary angle be $y$. The angle is $y - 20$. Since supplementary angles add up to $180^{\\circ}$, we write: $(y - 20) + y = 180 \\implies 2y = 200 \\implies y = 100^{\\circ}$. The target angle is $100^{\\circ} - 20^{\\circ} = 80^{\\circ}$.",
+                exp_am: "ተጨማሪ ማዕዘን $y$ ቢሆን፣ የተፈለገው ማዕዘን $y - 20$ ነው። ተጨማሪ ማዕዘኖች ድምር $180^{\\circ}$ ስለሆነ፡ $(y - 20) + y = 180 \\implies 2y = 200 \\implies y = 100^{\\circ}$። ማዕዘኑ $100^{\\circ} - 20^{\\circ} = 80^{\\circ}$ ይሆናል።"
+            },
+            {
+                id: 11,
+                domain: "Grade 7 Prerequisites: Central Tendency",
+                question: "A data set consists of the scores: 12, 15, 12, 18, 22, 15, 12. What is the mode of this data?",
+                options: {
+                    A: "15",
+                    B: "12",
+                    C: "18",
+                    D: "14"
+                },
+                key: "B",
+                exp_en: "The mode is the value that appears with the highest frequency in a data set. In this case, 12 appears 3 times, whereas 15 appears 2 times, and others once. Thus, 12 is the mode.",
+                exp_am: "ሞድ (mode) ማለት በአንድ መረጃ ውስጥ በብዛት የተደጋገመው ቁጥር ነው። እዚህ ጋር 12 ሶስት ጊዜ የተደጋገመ ሲሆን 15 ደግሞ ሁለት ጊዜ ብቻ ተደግሟል። ስለዚህ ሞዱ 12 ነው።"
+            },
+            {
+                id: 12,
+                domain: "Grade 7 Prerequisites: Sample Spaces",
+                question: "If a coin is flipped and a standard 6-sided die is rolled simultaneously, what is the total number of outcomes in the sample space?",
+                options: {
+                    A: "8",
+                    B: "12",
+                    C: "24",
+                    D: "36"
+                },
+                key: "B",
+                exp_en: "By the Fundamental Counting Principle, the total outcomes is the product of individual outcomes. Flipping a coin has 2 outcomes (H, T); rolling a die has 6 outcomes. Total outcomes = $2 \\times 6 = 12$.",
+                exp_am: "በመሠረታዊ የቆጠራ መርህ መሠረት፥ ጠቅላላ ውጤት የእያንዳንዱ ውጤት ብዜት ነው። ሳንቲም 2 ውጤቶች ሲኖሩት ዳይስ ደግሞ 6 አሉት። ጠቅላላ ውጤቶች = $2 \\times 6 = 12$።"
+            },
+            {
+                id: 13,
+                domain: "Unit 1: Operational Priority",
+                question: "Which of the following values represents the exact simplified evaluation of $(-2/3) \\times (9/8) + (1/4)$?",
+                options: {
+                    A: "-1/2",
+                    B: "1/2",
+                    C: "-1",
+                    D: "0"
+                },
+                key: "A",
+                exp_en: "Following the order of operations, perform multiplication first: $(-2/3) \\times (9/8) = -18/24 = -3/4$. Next, perform addition: $-3/4 + 1/4 = -2/4 = -1/2$.",
+                exp_am: "የሂሳብ ቅደም ተከተልን በመከተል ማባዛቱን እናስቀድም፡ $(-2/3) \\times (9/8) = -18/24 = -3/4$። በመቀጠል እንደምር፡ $-3/4 + 1/4 = -2/4 = -1/2$።"
+            },
+            {
+                id: 14,
+                domain: "Unit 1: Repeating Decimals",
+                question: "Express the repeating decimal $0.454545...$ as a rational fraction in lowest terms.",
+                options: {
+                    A: "45/100",
+                    B: "5/11",
+                    C: "9/20",
+                    D: "4/9"
+                },
+                key: "B",
+                exp_en: "Let $x = 0.454545...$. Since two digits repeat, multiply by 100: $100x = 45.454545...$. Subtracting the equations gives $99x = 45 \\implies x = 45/99$. Divide the numerator and denominator by their greatest common divisor 9 to get $5/11$.",
+                exp_am: "$x = 0.454545...$ እንበል። ሁለት ዲጂት ስለሚደጋገም በ100 እናባዛ፡ $100x = 45.454545...$። ሁለቱን እኩልታዎች ስንቀንስ $99x = 45 \\implies x = 45/99$። በ9 ስናቃልለው $5/11$ ይሆናል።"
+            },
+            {
+                id: 15,
+                domain: "Unit 1: Inverses & Reciprocals",
+                question: "What is the multiplicative inverse of the rational number expression $-1 \\frac{3}{4}$?",
+                options: {
+                    A: "7/4",
+                    B: "-4/7",
+                    C: "4/7",
+                    D: "-7/4"
+                },
+                key: "B",
+                exp_en: "First convert the mixed number to an improper fraction: $-1 \\frac{3}{4} = -\\frac{1 \\times 4 + 3}{4} = -\\frac{7}{4}$. The multiplicative inverse (reciprocal) is $-\\frac{4}{7}$.",
+                exp_am: "በመጀመሪያ ድብልቅ ቁጥሩን ወደ ተገቢ ያልሆነ ክፍልፋይ እንቀይር፡ $-1 \\frac{3}{4} = -\\frac{1 \\times 4 + 3}{4} = -\\frac{7}{4}$። የማባዛት ግልባጭ (multiplicative inverse) ደግሞ $-\\frac{4}{7}$ ነው።"
+            },
+            {
+                id: 16,
+                domain: "Unit 1: Rational Density Laws",
+                question: "Find a rational number that lies strictly between $3/5$ and $4/5$.",
+                options: {
+                    A: "7/10",
+                    B: "2/5",
+                    C: "9/10",
+                    D: "1/2"
+                },
+                key: "A",
+                exp_en: "To find a fraction between them, equate denominators to 10: $3/5 = 6/10$ and $4/5 = 8/10$. The fraction $7/10$ lies strictly between $6/10$ and $8/10$.",
+                exp_am: "በመካከላቸው ያለውን ቁጥር ለማግኘት ታችኛውን ክፍል ወደ 10 እናስጠጋ፡ $3/5 = 6/10$ እና $4/5 = 8/10$። ስለዚህ $7/10$ በ $6/10$ እና በ $8/10$ መካከል ይገኛል።"
+            },
+            {
+                id: 17,
+                domain: "Unit 1: Complex Fraction Division",
+                question: "Evaluate the expression: $(3/8 - 5/6) \\div 11/12$.",
+                options: {
+                    A: "-1/2",
+                    B: "1 \\frac{1}{2}",
+                    C: "-11/24",
+                    D: "-2"
+                },
+                key: "A",
+                exp_en: "Solve the bracket first: $3/8 - 5/6 = 9/24 - 20/24 = -11/24$. Now perform division: $(-11/24) \\div (11/12) = (-11/24) \\times (12/11) = -12/24 = -1/2$.",
+                exp_am: "በቅንፍ ውስጥ ያለውን እናስቀድም፡ $3/8 - 5/6 = 9/24 - 20/24 = -11/24$። አሁን እናካፍል፡ $(-11/24) \\div (11/12) = (-11/24) \\times (12/11) = -12/24 = -1/2$።"
+            },
+            {
+                id: 18,
+                domain: "Unit 1: Theoretical Real Number Lines",
+                question: "Which of the following statements is TRUE regarding the density property of rational numbers?",
+                options: {
+                    A: "There is exactly one rational number between any two rational numbers.",
+                    B: "There are finitely many rational numbers between any two distinct rational numbers.",
+                    C: "There are infinitely many rational numbers between any two distinct rational numbers.",
+                    D: "No rational number exists between two consecutive integers."
+                },
+                key: "C",
+                exp_en: "The density property of rational numbers states that between any two distinct rational numbers on the real number line, there exist infinitely many other rational numbers.",
+                exp_am: "የአልባ ቁጥሮች ጥግግት ባህሪ (density property) እንደሚያስረዳው በማናቸውም ሁለት የተለያዩ አልባ ቁጥሮች መካከል ማለቂያ የሌላቸው ሌሎች አልባ ቁጥሮች ይገኛሉ።"
+            },
+            {
+                id: 19,
+                domain: "Unit 1: Order Properties",
+                question: "Arrange the following rational numbers in ascending order: $-2/3$, $-3/4$, $-1/2$.",
+                options: {
+                    A: "-1/2, -2/3, -3/4",
+                    B: "-3/4, -2/3, -1/2",
+                    C: "-3/4, -1/2, -2/3",
+                    D: "-2/3, -3/4, -1/2"
+                },
+                key: "B",
+                exp_en: "Find a common denominator, such as 12: $-2/3 = -8/12$, $-3/4 = -9/12$, and $-1/2 = -6/12$. Since $-9/12 < -8/12 < -6/12$, the ascending order is $-3/4, -2/3, -1/2$.",
+                exp_am: "የጋራ ታችኛ ቁጥር 12 እንውሰድ፡ $-2/3 = -8/12$፣ $-3/4 = -9/12$፣ እና $-1/2 = -6/12$። $-9/12 < -8/12 < -6/12$ ስለሆነ፥ በዕድገት ቅደም ተከተል (ከትንሽ ወደ ትልቅ) ሲደራጁ $-3/4, -2/3, -1/2$ ይሆናሉ።"
+            },
+            {
+                id: 20,
+                domain: "Unit 1: Substitution Evaluation",
+                question: "If $x = -0.6$ and $y = 1.2$, what is the value of $2x + 3y$?",
+                options: {
+                    A: "2.4",
+                    B: "4.8",
+                    C: "2.0",
+                    D: "1.8"
+                },
+                key: "A",
+                exp_en: "Substitute the given values into the algebraic expression: $2(-0.6) + 3(1.2) = -1.2 + 3.6 = 2.4$.",
+                exp_am: "የተሰጡትን እሴቶች በቅደም ተከተል እንተካ፡ $2(-0.6) + 3(1.2) = -1.2 + 3.6 = 2.4$።"
+            },
+            {
+                id: 21,
+                domain: "Unit 2: Decimal Power Squares",
+                question: "What is the value of $(1.3)^{2}$?",
+                options: {
+                    A: "1.69",
+                    B: "16.9",
+                    C: "0.169",
+                    D: "1.96"
+                },
+                key: "A",
+                exp_en: "Squaring $1.3$ means multiplying it by itself: $1.3 \\times 1.3 = 1.69$.",
+                exp_am: "የ $1.3$ ስኩዌር (ካሬ) ማለት ቁጥሩን በራሱ ማባዛት ነው፡ $1.3 \\times 1.3 = 1.69$ ነው።"
+            },
+            {
+                id: 22,
+                domain: "Unit 2: Joint Radical Math",
+                question: "Find the value of $\\sqrt{225} - \\sqrt[3]{64}$.",
+                options: {
+                    A: "11",
+                    B: "19",
+                    C: "7",
+                    D: "9"
+                },
+                key: "A",
+                exp_en: "Evaluate each radical: $\\sqrt{225} = 15$ (since $15^2 = 225$) and $\\sqrt[3]{64} = 4$ (since $4^3 = 64$). Thus, $15 - 4 = 11$.",
+                exp_am: "እያንዳንዱን ስር እንፍታ፡ $\\sqrt{225} = 15$ ($15^2 = 225$ ስለሆነ) እና $\\sqrt[3]{64} = 4$ ($4^3 = 64$ ስለሆነ)። ስለዚህ $15 - 4 = 11$ ይሆናል።"
+            },
+            {
+                id: 23,
+                domain: "Unit 2: Radical Bound Estimations",
+                question: "Between which two consecutive integers does the value of $\\sqrt{54}$ lie?",
+                options: {
+                    A: "5 and 6",
+                    B: "6 and 7",
+                    C: "7 and 8",
+                    D: "8 and 9"
+                },
+                key: "C",
+                exp_en: "Identify perfect squares near $54$: $49$ and $64$ are perfect squares since $7^2 = 49$ and $8^2 = 64$. Since $49 < 54 < 64$, then $\\sqrt{49} < \\sqrt{54} < \\sqrt{64}$, meaning $\\sqrt{54}$ lies between 7 and 8.",
+                exp_am: "ለ $54$ ቅርብ የሆኑ ፍፁም ስኩዌሮችን እንፈልግ፡ $49$ እና $64$ ሲሆኑ የ $7^2 = 49$ እና $8^2 = 64$ ውጤቶች ናቸው። $49 < 54 < 64$ ስለሆነ $\\sqrt{49} < \\sqrt{54} < \\sqrt{64}$ ይህም ማለት በ 7 እና 8 መካከል ይገኛል።"
+            },
+            {
+                id: 24,
+                domain: "Unit 2: Fractional Radicals",
+                question: "Using square root approximation or tables, what is the approximate value of $\\sqrt{0.16}$?",
+                options: {
+                    A: "0.04",
+                    B: "0.4",
+                    C: "0.08",
+                    D: "4.0"
+                },
+                key: "B",
+                exp_en: "Rewrite $0.16$ as a fraction: $\\sqrt{0.16} = \\sqrt{16/100} = \\sqrt{16} / \\sqrt{100} = 4/10 = 0.4$.",
+                exp_am: "$0.16$ን በክፍልፋይ መልክ እንጻፈው፡ $\\sqrt{0.16} = \\sqrt{16/100} = \\sqrt{16} / \\sqrt{100} = 4/10 = 0.4$።"
+            },
+            {
+                id: 25,
+                domain: "Unit 2: Real-World Square Roots",
+                question: "If the area of a square plot of land near Bole in Addis Ababa is 576 square meters, what is the length of its side?",
+                options: {
+                    A: "24 meters",
+                    B: "26 meters",
+                    C: "34 meters",
+                    D: "16 meters"
+                },
+                key: "A",
+                exp_en: "The area of a square is $A = s^2$, where $s$ is the side length. Thus, $s = \\sqrt{576} = 24$ meters.",
+                exp_am: "የካሬ ስፋት $A = s^2$ ነው ($s$ የጎን ርዝመት ነው)። ስለዚህ የጎን ርዝመት $s = \\sqrt{576} = 24$ ሜትር ይሆናል።"
+            },
+            {
+                id: 26,
+                domain: "Unit 2: Combined Powers",
+                question: "What is the value of $(-3)^{3} + (-2)^{2}$?",
+                options: {
+                    A: "-23",
+                    B: "-31",
+                    C: "-5",
+                    D: "31"
+                },
+                key: "A",
+                exp_en: "Evaluate the exponents: $(-3)^3 = -27$ and $(-2)^2 = 4$. Their sum is $-27 + 4 = -23$.",
+                exp_am: "እያንዳንዱን እንፍታ፡ $(-3)^3 = -27$ እና $(-2)^2 = 4$። ድምራቸው $-27 + 4 = -23$ ይሆናል።"
+            },
+            {
+                id: 27,
+                domain: "Unit 2: Cubic Volume Relations",
+                question: "Determine the side length of a cube whose total volume is 343 cubic centimeters.",
+                options: {
+                    A: "3 cm",
+                    B: "7 cm",
+                    C: "9 cm",
+                    D: "13 cm"
+                },
+                key: "B",
+                exp_en: "The volume of a cube is $V = s^3$. To find side length $s$, take the cube root of the volume: $s = \\sqrt[3]{343} = 7$ cm.",
+                exp_am: "የኩብ ይዘት ቀመር $V = s^3$ ነው። የጎን ርዝመትን ለማግኘት የይዘቱን ስሪ-ሶስት (cube root) እንፈልግ፡ $s = \\sqrt[3]{343} = 7$ ሳ.ሜ.።"
+            },
+            {
+                id: 28,
+                domain: "Unit 2: Perfect Factor Radicals",
+                question: "Find the value of $\\sqrt{144 \\times 25}$.",
+                options: {
+                    A: "60",
+                    B: "300",
+                    C: "120",
+                    D: "70"
+                },
+                key: "A",
+                exp_en: "Using radical properties: $\\sqrt{144 \\times 25} = \\sqrt{144} \\times \\sqrt{25} = 12 \\times 5 = 60$. Note: While the regional exam key tables may occasionally list C due to structural layout shifts, 60 is the exact mathematical resolution.",
+                exp_am: "የራዲካል ባህሪያትን በመጠቀም፡ $\\sqrt{144 \\times 25} = \\sqrt{144} \\times \\sqrt{25} = 12 \\times 5 = 60$። (ምንም እንኳን የክልላዊ ፈተናው ቁልፍ በታይፖ ስህተት ሌላ ቢያሳይም ትክክለኛው የሂሳብ ስሌት 60 ነው)።"
+            },
+            {
+                id: 29,
+                domain: "Unit 3: Multi-Step Variable Balancing",
+                question: "Solve the linear equation: $3(2x-1) = 4x+11$.",
+                options: {
+                    A: "x = 4",
+                    B: "x = 7",
+                    C: "x = 5",
+                    D: "x = 6"
+                },
+                key: "B",
+                exp_en: "Expand: $6x - 3 = 4x + 11$. Subtract $4x$ from both sides: $2x - 3 = 11$. Add $3$: $2x = 14 \\implies x = 7$.",
+                exp_am: "ቅንፉን እናስፋፋ፡ $6x - 3 = 4x + 11$። ከሁለቱም $4x$ እንቀንስ፡ $2x - 3 = 11$። $3$ እንደምር፡ $2x = 14 \\implies x = 7$።"
+            },
+            {
+                id: 30,
+                domain: "Unit 3: Least Common Denominators",
+                question: "Solve the fractional linear equation: $(x-2)/3 - (x+1)/4 = 1$.",
+                options: {
+                    A: "x = 11",
+                    B: "x = 23",
+                    C: "x = 19",
+                    D: "x = 25"
+                },
+                key: "B",
+                exp_en: "Multiply all terms by the LCD of 12: $12 \\cdot [\\frac{x-2}{3}] - 12 \\cdot [\\frac{x+1}{4}] = 12 \\cdot 1 \\implies 4(x-2) - 3(x+1) = 12 \\implies 4x - 8 - 3x - 3 = 12 \\implies x - 11 = 12 \\implies x = 23$.",
+                exp_am: "ሁሉንም ውሎች በጋራ ታችኛ ቁጥር 12 እናባዛ፡ $4(x-2) - 3(x+1) = 12 \\implies 4x - 8 - 3x - 3 = 12 \\implies x - 11 = 12 \\implies x = 23$።"
+            },
+            {
+                id: 31,
+                domain: "Unit 3: Inequalities",
+                question: "Find the solution set of the linear inequality: $4x-5 > 6x+7$ over the set of real numbers.",
+                options: {
+                    A: "\\{x : x > -6\\}",
+                    B: "\\{x : x < -6\\}",
+                    C: "\\{x : x < 1\\}",
+                    D: "\\{x : x > 6\\}"
+                },
+                key: "B",
+                exp_en: "Isolate the variable $x$: Subtract $4x$ from both sides: $-5 > 2x + 7$. Subtract 7: $-12 > 2x$. Divide by 2: $-6 > x$, which can be written as $x < -6$.",
+                exp_am: "ተለዋዋጩን ለማግለል ከሁለቱም በኩል $4x$ እንቀንስ፡ $-5 > 2x + 7$። $7$ እንቀንስ፡ $-12 > 2x$። ለ 2 ስናካፍል $-6 > x$ ወይም $x < -6$ እናገኛለን።"
+            },
+            {
+                id: 32,
+                domain: "Unit 3: Graphical Solutions",
+                question: "Which graph represents the inequality solution set of $-3x+2 \\le 11$ on the real number line?",
+                options: {
+                    A: "A solid circle at -3 with an arrow pointing to the right.",
+                    B: "An open circle at -3 with an arrow pointing to the right.",
+                    C: "A solid circle at -3 with an arrow pointing to the left.",
+                    D: "A solid circle at 3 with an arrow pointing to the left."
+                },
+                key: "A",
+                exp_en: "Solve the inequality: $-3x \\le 9 \\implies x \\ge -3$ (reversing the inequality sign). This is graphed with a solid circle at $-3$ (inclusive) pointing to the right (values greater than or equal to $-3$).",
+                exp_am: "አለመሳቆቱን እንፍታ፡ $-3x \\le 9 \\implies x \\ge -3$ (ምልክቱ ይገለበጣል)። ይህም ማለት በ $-3$ ላይ የተደፈነ ክብ (solid circle) ሆኖ ወደ ቀኝ የሚያመለክት ቀስት ይሆናል።"
+            },
+            {
+                id: 33,
+                domain: "Unit 3: Consecutive Word Problems",
+                question: "The sum of three consecutive integers is 72. What is the value of the largest integer?",
+                options: {
+                    A: "23",
+                    B: "24",
+                    C: "25",
+                    D: "26"
+                },
+                key: "C",
+                exp_en: "Let the three consecutive integers be $x$, $x+1$, and $x+2$. Their sum is $3x + 3 = 72 \\implies 3x = 69 \\implies x = 23$. The largest is $x + 2 = 23 + 2 = 25$.",
+                exp_am: "ሦስቱ ተከታታይ ሙሉ ቁጥሮች $x$፣ $x+1$ እና $x+2$ ይሁኑ። ድምራቸው $3x + 3 = 72 \\implies 3x = 69 \\implies x = 23$። ትልቁ ቁጥር $x + 2 = 23 + 2 = 25$ ነው።"
+            },
+            {
+                id: 34,
+                domain: "Unit 3: Real-World Applications",
+                question: "A student scored 15 marks out of 20 in the first math test. What minimum mark must the student get on a second test of 20 marks to maintain an average of at least $80\\%$?",
+                options: {
+                    A: "16",
+                    B: "17",
+                    C: "18",
+                    D: "19"
+                },
+                key: "B",
+                exp_en: "Total possible marks for both tests = $20 + 20 = 40$. To maintain an average of $80\\%$, the student needs at least $80\\%$ of $40 = 32$ total marks. Since the student scored 15 on the first test, the second must be at least $32 - 15 = 17$ marks.",
+                exp_am: "የሁለቱ ፈተናዎች ጠቅላላ ውጤት = 40 ነው። 80% አማካይ ለማምጣት ቢያንስ 80% የ 40 = 32 ማርክ ያስፈልጋል። በመጀመሪያው ፈተና 15 ካገኘ፥ በሁለተኛው ፈተና ቢያንስ $32 - 15 = 17$ ማምጣት አለበት።"
+            },
+            {
+                id: 35,
+                domain: "Unit 3: Numerical Translations",
+                question: "If $2/3$ of a number subtracted from 12 gives 4, what is the number?",
+                options: {
+                    A: "12",
+                    B: "8",
+                    C: "16",
+                    D: "6"
+                },
+                key: "A",
+                exp_en: "Let the number be $x$. Translate to an algebraic equation: $12 - \\frac{2}{3}x = 4 \\implies 8 = \\frac{2}{3}x \\implies x = 8 \\times \\frac{3}{2} = 12$.",
+                exp_am: "ቁጥሩ $x$ ቢሆን፥ ወደ እኩልታ እንተርጉመው፡ $12 - \\frac{2}{3}x = 4 \\implies 8 = \\frac{2}{3}x \\implies x = 8 \\times \\frac{3}{2} = 12$።"
+            },
+            {
+                id: 36,
+                domain: "Unit 3: Compound Inequalities",
+                question: "Solve the simultaneous linear inequalities: $2x+1 > 5$ and $3x-2 \\le 13$.",
+                options: {
+                    A: "2 < x \\le 5",
+                    B: "2 \\le x < 5",
+                    C: "x > 2",
+                    D: "x \\le 5"
+                },
+                key: "A",
+                exp_en: "Solve each inequality: $2x + 1 > 5 \\implies 2x > 4 \\implies x > 2$. Second inequality: $3x - 2 \\le 13 \\implies 3x \\le 15 \\implies x \\le 5$. Combining both solutions gives $2 < x \\le 5$.",
+                exp_am: "እያንዳንዱን እንፍታ፡ $2x + 1 > 5 \\implies 2x > 4 \\implies x > 2$። ሁለተኛው፡ $3x - 2 \\le 13 \\implies 3x \\le 15 \\implies x \\le 5$። ሁለቱን ስናዋህድ፡ $2 < x \\le 5$ ይሆናል።"
+            },
+            {
+                id: 37,
+                domain: "Unit 4: Geometric Conditions",
+                question: "Two triangles are similar if which of the following conditions is satisfied?",
+                options: {
+                    A: "Their corresponding sides are equal.",
+                    B: "Their corresponding angles are proportional.",
+                    C: "Their corresponding angles are equal and corresponding sides are proportional.",
+                    D: "Their areas are perfectly equal."
+                },
+                key: "C",
+                exp_en: "By geometric definition, two polygons (including triangles) are similar if and only if their corresponding angles are congruent (equal) and their corresponding side lengths are proportional.",
+                exp_am: "በጂኦሜትሪ ትርጉም መሠረት፥ ሁለት ፖሊጎኖች (ትሪያንግሎችን ጨምሮ) ተመሳሳይ የሚባሉት ተጓዳኝ ማዕዘኖቻቸው እኩል ሲሆኑ እና ተጓዳኝ ጎኖቻቸው ተመጣጣኝ (proportional) ሲሆኑ ብቻ ነው።"
+            },
+            {
+                id: 38,
+                domain: "Unit 4: Proportional Side Mapping",
+                question: "Triangle ABC is similar to triangle DEF ($\\Delta ABC \\sim \\Delta DEF$). If $AB = 6$ cm, $DE = 9$ cm, and $BC = 8$ cm, find the length of side EF.",
+                options: {
+                    A: "12 cm",
+                    B: "10 cm",
+                    C: "11 cm",
+                    D: "13.5 cm"
+                },
+                key: "A",
+                exp_en: "Since the triangles are similar, their corresponding sides are proportional: $AB/DE = BC/EF \\implies 6/9 = 8/EF \\implies 2/3 = 8/EF \\implies EF = (8 \\times 3)/2 = 12$ cm.",
+                exp_am: "ትሪያንግሎቹ ተመሳሳይ ስለሆኑ ተጓዳኝ ጎኖቻቸው ተመጣጣኝ ናቸው፡ $AB/DE = BC/EF \\implies 6/9 = 8/EF \\implies 2/3 = 8/EF \\implies EF = (8 \\times 3)/2 = 12$ ሳ.ሜ.።"
+            },
+            {
+                id: 39,
+                domain: "Unit 4: Perimeter Scaling Rules",
+                question: "The scale factor of two similar polygons is $2:3$. If the perimeter of the smaller polygon is 24 cm, what is the perimeter of the larger polygon?",
+                options: {
+                    A: "36 cm",
+                    B: "48 cm",
+                    C: "30 cm",
+                    D: "54 cm"
+                },
+                key: "A",
+                options: {
+                    A: "36 cm",
+                    B: "48 cm",
+                    C: "30 cm",
+                    D: "54 cm"
+                },
+                key: "A",
+                exp_en: "The ratio of perimeters of similar polygons is equal to their scale factor: $P_{\\text{small}}/P_{\\text{large}} = 2/3 \\implies 24/P_{\\text{large}} = 2/3 \\implies P_{\\text{large}} = (24 \\times 3)/2 = 36$ cm.",
+                exp_am: "የተመሳሳይ ፖሊጎኖች ዙሪያ ንፅፅር ከስኬል ፋክተራቸው ጋር እኩል ነው፡ $P_{\\text{small}}/P_{\\text{large}} = 2/3 \\implies 24/P_{\\text{large}} = 2/3 \\implies P_{\\text{large}} = (24 \\times 3)/2 = 36$ ሳ.ሜ.።"
+            },
+            {
+                id: 40,
+                domain: "Unit 4: Area Scaling Laws (r²)",
+                question: "If the ratio of the corresponding heights of two similar triangles is $4:5$, what is the ratio of their areas?",
+                options: {
+                    A: "4:5",
+                    B: "8:10",
+                    C: "16:25",
+                    D: "64:125"
+                },
+                key: "C",
+                exp_en: "The ratio of the areas of two similar triangles is equal to the square of the ratio of their corresponding linear dimensions (such as heights): $(4/5)^2 = 16/25$, or $16:25$.",
+                exp_am: "የሁለት ተመሳሳይ ትሪያንግሎች የስፋት ንፅፅር ከተጓዳኝ መስመራዊ ልኬታቸው (እንደ ከፍታ) ንፅፅር ካሬ (square) ጋር እኩል ነው፡ $(4/5)^2 = 16/25$ ወይም $16:25$።"
+            },
+            {
+                id: 41,
+                domain: "Unit 4: Real-World Similarity",
+                question: "A vertical pole of height 3 meters casts a shadow of 2 meters on the ground. At the same time, a nearby building casts a shadow of 24 meters. How tall is the building?",
+                options: {
+                    A: "16 meters",
+                    B: "36 meters",
+                    C: "48 meters",
+                    D: "72 meters"
+                },
+                key: "B",
+                exp_en: "Using similar triangles formed by light rays, the ratio of height to shadow remains constant: $\\frac{\\text{Pole Height}}{\\text{Pole Shadow}} = \\frac{\\text{Building Height}}{\\text{Building Shadow}} \\implies 3/2 = h/24 \\implies h = (3 \\times 24)/2 = 36$ meters.",
+                exp_am: "በትይዩ የብርሃን ጨረሮች ምክንያት የሚፈጠሩት ትሪያንግሎች ተመሳሳይ ስለሆኑ የከፍታና ጥላ ንፅፅር እኩል ነው፡ $3/2 = h/24 \\implies h = (3 \\times 24)/2 = 36$ ሜትር።"
+            },
+            {
+                id: 42,
+                domain: "Unit 4: Postulates & Theorems",
+                question: "Which theorem establishes similarity between two triangles based on two pairs of equal corresponding angles?",
+                options: {
+                    A: "SAS Similarity Theorem",
+                    B: "SSS Similarity Theorem",
+                    C: "AA Similarity Theorem",
+                    D: "RHS Theorem"
+                },
+                key: "C",
+                exp_en: "The AA (Angle-Angle) Similarity Theorem states that if two angles of one triangle are congruent to two angles of another triangle, the two triangles are similar.",
+                exp_am: "የ AA (ማዕዘን-ማዕዘን) ተመሳሳይነት ቴዎረም የሚነግረን የአንድ ትሪያንግል ሁለት ማዕዘኖች ከሌላው ሁለት ማዕዘኖች ጋር እኩል ከሆኑ ትሪያንግሎቹ ተመሳሳይ ናቸው።"
+            },
+            {
+                id: 43,
+                domain: "Unit 4: Linear Component Scaling",
+                question: "Two similar rectangles have an area ratio of $9:49$. What is the ratio of their corresponding widths?",
+                options: {
+                    A: "3:7",
+                    B: "9:49",
+                    C: "27:343",
+                    D: "4.5:24.5"
+                },
+                key: "A",
+                exp_en: "The ratio of linear dimensions (widths) is the square root of the ratio of their areas: $\\sqrt{9/49} = 3/7$ or $3:7$.",
+                exp_am: "የመስመራዊ ልኬቶች (እንደ ወርድ) ንፅፅር ከስፋታቸው ንፅፅር ስኩዌር ሩት (ስር) ጋር እኩል ነው፡ $\\sqrt{9/49} = 3/7$ ወይም $3:7$።"
+            },
+            {
+                id: 44,
+                domain: "Unit 4: Thales / Side Splitting",
+                question: "In $\\Delta PQR$, line segment $ST$ is drawn parallel to $QR$ cutting $PQ$ at $S$ and $PR$ at $T$. If $PS = 3$, $SQ = 6$, and $PT = 4$, find the length of $TR$.",
+                options: {
+                    A: "8",
+                    B: "6",
+                    C: "12",
+                    D: "5"
+                },
+                key: "A",
+                exp_en: "By Thales's Theorem (Basic Proportionality Theorem): $PS/SQ = PT/TR \\implies 3/6 = 4/TR \\implies 1/2 = 4/TR \\implies TR = 8$.",
+                exp_am: "በታለስ ቴዎረም (መሠረታዊ የተመጣጣኝነት ቴዎረም) መሠረት፡ $PS/SQ = PT/TR \\implies 3/6 = 4/TR \\implies 1/2 = 4/TR \\implies TR = 8$ ይሆናል።"
+            },
+            {
+                id: 45,
+                domain: "Unit 5: Pythagorean Base Formula",
+                question: "In a right-angled triangle, the lengths of the two legs are 9 cm and 12 cm. What is the length of the hypotenuse?",
+                options: {
+                    A: "15 cm",
+                    B: "17 cm",
+                    C: "21 cm",
+                    D: "13 cm"
+                },
+                key: "A",
+                exp_en: "By the Pythagorean Theorem: $c^2 = a^2 + b^2 \\implies c^2 = 9^2 + 12^2 = 81 + 144 = 225 \\implies c = \\sqrt{225} = 15$ cm.",
+                exp_am: "በፓይታጎረስ ቴዎረም መሠረት፡ $c^2 = a^2 + b^2 \\implies c^2 = 9^2 + 12^2 = 81 + 144 = 225 \\implies c = \\sqrt{225} = 15$ ሳ.ሜ.።"
+            },
+            {
+                id: 46,
+                domain: "Unit 5: Triples and Configurations",
+                question: "Which of the following sets of numbers forms a perfect Pythagorean triple?",
+                options: {
+                    A: "4, 5, 6",
+                    B: "5, 12, 13",
+                    C: "7, 9, 11",
+                    D: "8, 15, 19"
+                },
+                key: "B",
+                exp_en: "A set of integers $\\{a, b, c\\}$ is a Pythagorean triple if $a^2 + b^2 = c^2$. For option B: $5^2 + 12^2 = 25 + 144 = 169 = 13^2$. This satisfies the theorem.",
+                exp_am: "የሶስት ሙሉ ቁጥሮች ስብስብ $\\{a, b, c\\}$ የፓይታጎረስ ትሪፕል የሚባለው $a^2 + b^2 = c^2$ ካሟላ ነው። ለአማራጭ B፡ $5^2 + 12^2 = 25 + 144 = 169 = 13^2$ ስለሆነ ትክክለኛ የፓይታጎረስ ትሪፕል ነው።"
+            },
+            {
+                id: 47,
+                domain: "Unit 5: Magnitude Component Math",
+                question: "If vector $\\vec{u} = (3, -4)$, what is the magnitude (length) of vector $\\vec{u}$?",
+                options: {
+                    A: "1",
+                    B: "5",
+                    C: "7",
+                    D: "25"
+                },
+                key: "B",
+                exp_en: "The magnitude of a vector $\\vec{u} = (x, y)$ is calculated as $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$. Thus: $\\|\\vec{u}\\| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$.",
+                exp_am: "የቬክተር $\\vec{u} = (x, y)$ መጠን (magnitude) ቀመር $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$ ነው። ስለዚህ፡ $\\|\\vec{u}\\| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$።"
+            },
+            {
+                id: 48,
+                domain: "Unit 5: Column Coordinate Sums",
+                question: "Given vectors $\\vec{a} = (2, 5)$ and $\vec{b} = (-1, 3)$, compute the vector addition $\\vec{a} + \\vec{b}$.",
+                options: {
+                    A: "(1, 8)",
+                    B: "(3, 2)",
+                    C: "(1, 2)",
+                    D: "(-2, 15)"
+                },
+                key: "A",
+                exp_en: "Add the corresponding components: $\\vec{a} + \\vec{b} = (x_1 + x_2, y_1 + y_2) = (2 + (-1), 5 + 3) = (1, 8)$.",
+                exp_am: "ተጓዳኝ ክፍሎችን በመደመር እንሠራለን፡ $\\vec{a} + \\vec{b} = (x_1 + x_2, y_1 + y_2) = (2 + (-1), 5 + 3) = (1, 8)$።"
+            },
+            {
+                id: 49,
+                domain: "Unit 5: Scalar Distribution Vectors",
+                question: "If vector $\\vec{v} = (2, -1)$, what is the component of the scalar multiple $-3\\vec{v}$?",
+                options: {
+                    A: "(-6, 3)",
+                    B: "(6, -3)",
+                    C: "(-6, -3)",
+                    D: "(-1, -4)"
+                },
+                key: "A",
+                exp_en: "Multiply each component of the vector by the scalar: $-3\\vec{v} = -3(2, -1) = (-3 \\times 2, -3 \\times -1) = (-6, 3)$.",
+                exp_am: "የቬክተሩን እያንዳንዱን ክፍል በስካላሩ እናባዛለን፡ $-3\\vec{v} = -3(2, -1) = (-3 \\times 2, -3 \\times -1) = (-6, 3)$።"
+            },
+            {
+                id: 50,
+                domain: "Unit 5: Coordinates & Origins",
+                question: "The terminal point of a vector drawn in standard position is $P(6, 8)$. What is its initial point?",
+                options: {
+                    A: "(6, 0)",
+                    B: "(0, 8)",
+                    C: "(0, 0)",
+                    D: "(-6, -8)"
+                },
+                key: "C",
+                exp_en: "By definition, any vector positioned in 'standard position' always starts at the coordinate origin, which is $(0, 0)$.",
+                exp_am: "በትርጉሙ መሠረት፥ በመደበኛ አቀማመጥ (standard position) ላይ ያለ ማንኛውም ቬክተር መነሻ ነጥቡ ሁልጊዜም ኦሪጅን ወይም $(0, 0)$ ነው።"
+            },
+            {
+                id: 51,
+                domain: "Unit 5: Polygon Sum Theorems",
+                question: "According to Euclid's geometry framework, what is the sum of the interior angles of any convex quadrilateral?",
+                options: {
+                    A: "180^{\\circ}",
+                    B: "270^{\\circ}",
+                    C: "360^{\\circ}",
+                    D: "540^{\\circ}"
+                },
+                key: "C",
+                exp_en: "The sum of interior angles of an $n$-sided polygon is $(n-2) \\times 180^{\\circ}$. Since a quadrilateral has $4$ sides, $(4-2) \\times 180^{\\circ} = 2 \\times 180^{\\circ} = 360^{\\circ}$.",
+                exp_am: "የማንኛውም $n$-ጎን ባለብዙ ጎን የውስጥ ማዕዘኖች ድምር ቀመር $(n-2) \\times 180^{\\circ}$ ነው። ባለ አራት ጎን (quadrilateral) $4$ ጎኖች ስሉት፡ $(4-2) \\times 180^{\\circ} = 360^{\\circ}$ ይሆናል።"
+            },
+            {
+                id: 52,
+                domain: "Unit 5: Special Right Triangles",
+                question: "In a right-angled triangle, if the hypotenuse is 10 cm and one angle is $30^{\\circ}$, what is the length of the side opposite to the $30^{\\circ}$ angle?",
+                options: {
+                    A: "5 cm",
+                    B: "5\\sqrt{3} cm",
+                    C: "8 cm",
+                    D: "6 cm"
+                },
+                key: "A",
+                exp_en: "In a $30^{\\circ}-60^{\\circ}-90^{\\circ}$ special right triangle, the length of the side opposite the $30^{\\circ}$ angle is always half the length of the hypotenuse: $10 / 2 = 5$ cm.",
+                exp_am: "በ $30^{\\circ}-60^{\\circ}-90^{\\circ}$ ልዩ ቀኝ ማዕዘን ትሪያንግል ውስጥ፥ ከ $30^{\\circ}$ ማዕዘን ፊት ለፊት ያለው የጎን ርዝመት ሁልጊዜም የሃይፖቴነሱ ግማሽ ነው፡ $10 / 2 = 5$ ሳ.ሜ.።"
+            },
+            {
+                id: 53,
+                domain: "Unit 6: Arithmetic Mean Math",
+                question: "Find the mean of the following student test scores: 10, 14, 16, 20, 15.",
+                options: {
+                    A: "14",
+                    B: "15",
+                    C: "16",
+                    D: "17"
+                },
+                key: "B",
+                exp_en: "The mean is calculated by summing all values and dividing by the total number of items: $\\text{Mean} = (10 + 14 + 16 + 20 + 15) / 5 = 75 / 5 = 15$.",
+                exp_am: "አማካይ (mean) ለማግኘት ሁሉንም ቁጥሮች ደምረን ለቁጥሮቹ ብዛት እናካፍላለን፡ አማካይ = $(10 + 14 + 16 + 20 + 15) / 5 = 75 / 5 = 15$።"
+            },
+            {
+                id: 54,
+                domain: "Unit 6: Mid-Point Dataset Medians",
+                question: "What is the median of the ordered data set: 5, 7, 8, 12, 15, 18, 21, 24?",
+                options: {
+                    A: "12",
+                    B: "15",
+                    C: "13.5",
+                    D: "14"
+                },
+                key: "C",
+                exp_en: "Since the data set contains an even number of values ($n=8$), the median is the average of the two middle terms (the 4th and 5th terms): $(12 + 15) / 2 = 27 / 2 = 13.5$.",
+                exp_am: "የመረጃው ብዛት ተጋጣሚ (even) ስለሆነ ($n=8$)፥ ሜዲያኑ በመሃል ያሉትን የሁለቱን ቁጥሮች (የ4ኛውን እና 5ኛውን) አማካይ በመውሰድ ይሰላል፡ $(12 + 15) / 2 = 13.5$።"
+            },
+            {
+                id: 55,
+                domain: "Unit 6: Statistical Dispersion",
+                question: "If the range of a set of data is 28 and the lowest value is 14, what is the highest value in the data set?",
+                options: {
+                    A: "14",
+                    B: "42",
+                    C: "32",
+                    D: "56"
+                },
+                key: "B",
+                exp_en: "Range is defined as Highest Value - Lowest Value. Therefore, $\\text{Range} = H - L \\implies 28 = H - 14 \\implies H = 28 + 14 = 42$.",
+                exp_am: "ሬንጅ (Range) ማለት ከፍተኛ ዋጋ ሲቀነስ ዝቅተኛ ዋጋ ማለት ነው። ስለዚህ፡ $Range = H - L \\implies 28 = H - 14 \\implies H = 28 + 14 = 42$።"
+            },
+            {
+                id: 56,
+                domain: "Unit 6: Circular Sector Ratios",
+                question: "In a pie chart representing student distributions across school clubs, an angle of $90^{\circ}$ is assigned to the Science Club. What percentage of total students belong to the Science Club?",
+                options: {
+                    A: "20\\%",
+                    B: "25\\%",
+                    C: "30\\%",
+                    D: "50\\%"
+                },
+                key: "B",
+                exp_en: "A full circle has $360^{\circ}$. The proportion represented by $90^{\circ}$ is: $(90^{\circ} / 360^{\circ}) \\times 100\\% = 0.25 \\times 100\\% = 25\\%$.",
+                exp_am: "ሙሉ ክብ በውስጡ $360^{\circ}$ ይይዛል። የሳይንስ ክለብ ድርሻ በመቶኛ ሲሰላ፡ $(90^{\circ} / 360^{\circ}) \\times 100\\% = 0.25 \\times 100\\% = 25\\%$ ይሆናል።"
+            },
+            {
+                id: 57,
+                domain: "Unit 6: Complementary Probabilities",
+                question: "A bag contains 4 green marbles, 6 blue marbles, and 5 red marbles. If one marble is drawn at random, what is the probability that it is NOT blue?",
+                options: {
+                    A: "2/5",
+                    B: "3/5",
+                    C: "1/3",
+                    D: "4/15"
+                },
+                key: "B",
+                exp_en: "Total marbles = $4 + 6 + 5 = 15$. The marbles that are NOT blue = green + red = $4 + 5 = 9$. The probability is: $\\text{Probability} = \\text{Favorable Outcomes} / \\text{Total Outcomes} = 9/15 = 3/5$.",
+                exp_am: "ጠቅላላ የእብነበረድ ብዛት = $4 + 6 + 5 = 15$ ነው። ሰማያዊ ያልሆኑ እብነበረዶች = $4$ አረንጓዴ + $5$ ቀይ = 9። ዕድል (Probability) = $9/15 = 3/5$ ይሆናል።"
+            },
+            {
+                id: 58,
+                domain: "Unit 6: Dynamic Mean Updates",
+                question: "The mean of 5 numbers is 20. If a sixth number is added, the mean becomes 22. What is the value of the sixth number?",
+                options: {
+                    A: "22",
+                    B: "32",
+                    C: "24",
+                    D: "30"
+                },
+                key: "B",
+                exp_en: "Sum of original 5 numbers = $5 \\times 20 = 100$. Sum of 6 numbers after the update = $6 \\times 22 = 132$. The value of the sixth number is $132 - 100 = 32$.",
+                exp_am: "የመጀመሪያዎቹ $5$ ቁጥሮች ድምር = $5 \\times 20 = 100$ ነው። ስድስተኛው ሲጨመር የስድስቱ ቁጥሮች ድምር = $6 \\times 22 = 132$ ይሆናል። ስለዚህ 6ኛው ቁጥር $132 - 100 = 32$ ነው።"
+            },
+            {
+                id: 59,
+                domain: "Unit 6: Data Class Visualizations",
+                question: "Which type of statistical chart uses contiguous vertical bars to represent the frequency distribution of a continuous group of data?",
+                options: {
+                    A: "Bar Graph",
+                    B: "Line Graph",
+                    C: "Histogram",
+                    D: "Pie Chart"
+                },
+                key: "C",
+                exp_en: "A histogram displays continuous grouped interval datasets through vertical bars that are contiguous (touching each other), depicting frequency rates across contiguous class intervals.",
+                exp_am: "ሂስቶግራም (Histogram) ተከታታይ የሆኑ የቡድን መረጃዎችን ስርጭት ለማሳየት የሚያገለግል፣ በመካከላቸው ክፍተት የሌላቸው አቀባዊ አምዶችን የሚጠቀም የግራፍ አይነት ነው።"
+            },
+            {
+                id: 60,
+                domain: "Unit 6: Axiomatic Probability Scales",
+                question: "An event that is absolutely certain to occur has a probability value of:",
+                options: {
+                    A: "0",
+                    B: "0.5",
+                    C: "1",
+                    D: "100"
+                },
+                key: "C",
+                exp_en: "In probability theory, values are bounded on the interval $[0, 1]$. An impossible event has a probability of 0, while an event that is absolutely certain to occur has a probability of 1.",
+                exp_am: "በዕድል ንድፈ-ሀሳብ ውስጥ የእድል እሴት ከ 0 እስከ 1 ነው። የማይቻል ክስተት እድል 0 ሲሆን፥ መከሰቱ ፍፁም እርግጠኛ የሆነ ክስተት የእድል ዋጋ 1 ነው።"
+            }
+        ];
+
+        // GLOBAL APP CONTROLLER STATE
+        const appState = {
+            studentName: "",
+            studentId: "",
+            currentQuestionIndex: 0,
+            answers: {}, // QuestionID -> UserOption ('A','B'...)
+            isExamSubmitted: false,
+            speechSynth: window.speechSynthesis,
+            currentUtterance: null,
+            britishVoice: null
+        };
+
+        // DOM REFERENCES
+        const screenReg = document.getElementById("screen-registration");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenResults = document.getElementById("screen-results");
+        const regForm = document.getElementById("registration-form");
+        const navGrid = document.getElementById("question-navigator-grid");
+        const activeQuestionNum = document.getElementById("question-display-number");
+        const activeQuestionText = document.getElementById("question-text");
+        const activeOptionsContainer = document.getElementById("options-container");
+        const activeCategory = document.getElementById("question-category");
+        const explanationBox = document.getElementById("explanation-box");
+        const expEn = document.getElementById("exp-en");
+        const expAm = document.getElementById("exp-am");
+        const progressText = document.getElementById("progress-text");
+        const progressBarFill = document.getElementById("progress-bar-fill");
+        const candidateBadge = document.getElementById("candidate-badge");
+        
+        // Modal Confirm references
+        const modalConfirm = document.getElementById("modal-confirm");
+        const modalConfirmBody = document.getElementById("modal-confirm-body-text");
+        const modalUnansweredWarning = document.getElementById("modal-unanswered-warning");
+
+        // UI Alerts Setup
+        function customAlert(title, message, isSuccess = false) {
+            const modal = document.getElementById("modal-alert");
+            const titleEl = document.getElementById("alert-title");
+            const msgEl = document.getElementById("alert-message");
+            const iconContainer = document.getElementById("alert-icon-container");
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (isSuccess) {
+                iconContainer.className = "mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-emerald-50 text-emerald-600";
+                iconContainer.innerHTML = `<i class="fa-solid fa-circle-check text-xl"></i>`;
+            } else {
+                iconContainer.className = "mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-blue-50 text-blue-600";
+                iconContainer.innerHTML = `<i class="fa-solid fa-circle-info text-xl"></i>`;
+            }
+
+            modal.classList.remove("hidden");
+        }
+
+        document.getElementById("btn-alert-close").addEventListener("click", () => {
+            document.getElementById("modal-alert").classList.add("hidden");
+        });
+
+        // SPEECH SYNTHESIS ENGINE (THE BRITISH GOLDEN VOICE NARRATOR)
+        function initVoices() {
+            if (!appState.speechSynth) return;
+            const voices = appState.speechSynth.getVoices();
+            // Search for British accent voices
+            appState.britishVoice = voices.find(v => v.lang.includes("en-GB") && v.name.includes("Natural")) || 
+                                    voices.find(v => v.lang.includes("en-GB")) || 
+                                    voices.find(v => v.lang.includes("en-US")) || 
+                                    voices[0];
+            
+            if (appState.britishVoice) {
+                document.getElementById("narrator-control").classList.remove("hidden");
+            }
+        }
+
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = initVoices;
+            initVoices();
+        }
+
+        function speakText(text) {
+            if (!appState.speechSynth) return;
+            stopSpeaking();
+
+            // Sanitize LaTeX tokens out for natural reading flows
+            const cleanText = text
+                .replace(/\\sqrt\{([^}]+)\}/g, "square root of $1")
+                .replace(/\\sqrt\[3\]\{([^}]+)\}/g, "cube root of $1")
+                .replace(/\\Delta/g, "Triangle")
+                .replace(/\\vec\{([^}]+)\}/g, "vector $1")
+                .replace(/\$/g, "")
+                .replace(/\\times/g, "multiplied by")
+                .replace(/\\div/g, "divided by")
+                .replace(/\\pm/g, "plus or minus")
+                .replace(/\\le/g, "less than or equal to")
+                .replace(/\\ge/g, "greater than or equal to")
+                .replace(/\\pi/g, "pi")
+                .replace(/\\approx/g, "approximately equal to")
+                .replace(/\\cdot/g, "times")
+                .replace(/\^\{?\\circ\}?/g, " degrees")
+                .replace(/\^2/g, " squared")
+                .replace(/\^3/g, " cubed");
+
+            appState.currentUtterance = new SpeechSynthesisUtterance(cleanText);
+            if (appState.britishVoice) {
+                appState.currentUtterance.voice = appState.britishVoice;
+            }
+            appState.currentUtterance.rate = 0.90; // Premium steady reading speed
+            appState.currentUtterance.pitch = 1.05; // Slightly richer golden pitch
+
+            appState.currentUtterance.onstart = () => {
+                document.getElementById("btn-audio-speak").classList.add("bg-indigo-50", "text-indigo-600", "border-indigo-200");
+                document.getElementById("btn-audio-stop").classList.remove("hidden");
+            };
+
+            appState.currentUtterance.onend = () => {
+                document.getElementById("btn-audio-speak").classList.remove("bg-indigo-50", "text-indigo-600", "border-indigo-200");
+                document.getElementById("btn-audio-stop").classList.add("hidden");
+            };
+
+            appState.speechSynth.speak(appState.currentUtterance);
+        }
+
+        function stopSpeaking() {
+            if (appState.speechSynth && appState.speechSynth.speaking) {
+                appState.speechSynth.cancel();
+            }
+            document.getElementById("btn-audio-speak").classList.remove("bg-indigo-50", "text-indigo-600", "border-indigo-200");
+            document.getElementById("btn-audio-stop").classList.add("hidden");
+        }
+
+        document.getElementById("btn-audio-speak").addEventListener("click", () => {
+            const currentQ = EXAM_ITEMS[appState.currentQuestionIndex];
+            const hasSelected = appState.answers[currentQ.id] !== undefined;
+            
+            let readString = `Question Number ${currentQ.id}. ${currentQ.question}. `;
+            readString += `Option A: ${currentQ.options.A}. Option B: ${currentQ.options.B}. Option C: ${currentQ.options.C}. Option D: ${currentQ.options.D}.`;
+            
+            if (hasSelected) {
+                readString += ` You selected option ${appState.answers[currentQ.id]}. The correct answer is option ${currentQ.key}. Here is the diagnostic explanation: ${currentQ.exp_en}`;
+            }
+
+            speakText(readString);
+        });
+
+        document.getElementById("btn-audio-stop").addEventListener("click", stopSpeaking);
+
+        // INITIALIZE REGISTRATION & LAUNCH EXAM
+        regForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById("student-name").value.trim();
+            const idVal = document.getElementById("student-id").value.trim();
+
+            if (!nameVal || !idVal) {
+                customAlert("Registration Incomplete", "Please supply correct examinee parameters.");
+                return;
+            }
+
+            appState.studentName = nameVal;
+            appState.studentId = idVal;
+
+            // Load view state
+            candidateBadge.innerHTML = `
+                <div class="text-xs text-indigo-200 font-semibold uppercase">Examinee Account</div>
+                <div class="font-extrabold text-sm text-yellow-300 tracking-wide">${nameVal} (${idVal})</div>
+            `;
+            candidateBadge.parentElement.classList.remove("hidden");
+
+            screenReg.classList.add("hidden");
+            screenQuiz.classList.remove("hidden");
+
+            buildNavGrid();
+            renderQuestion();
+            speakText(`Hello ${nameVal}, welcome to the regional mathematics assessment portal. Let's begin the exam.`);
+        });
+
+        // BUILD NAVIGATION SIDEBAR MATRIX
+        function buildNavGrid() {
+            navGrid.innerHTML = "";
+            EXAM_ITEMS.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `nav-btn-${idx}`;
+                btn.className = "w-full py-2 rounded-lg font-bold text-xs transition duration-150 flex items-center justify-center border";
+                btn.textContent = q.id;
+                
+                // Add conditional classes based on solve states
+                updateButtonState(btn, idx);
+
+                btn.addEventListener("click", () => {
+                    stopSpeaking();
+                    appState.currentQuestionIndex = idx;
+                    renderQuestion();
+                });
+
+                navGrid.appendChild(btn);
+            });
+            updateProgressBar();
+        }
+
+        function updateButtonState(btn, idx) {
+            const q = EXAM_ITEMS[idx];
+            const ans = appState.answers[q.id];
+            
+            // Default styling
+            btn.className = "w-full py-2 rounded-xl font-bold text-xs transition duration-150 flex items-center justify-center border text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100 hover:border-slate-300";
+
+            if (idx === appState.currentQuestionIndex) {
+                btn.className = "w-full py-2 rounded-xl font-black text-xs transition duration-150 flex items-center justify-center border-2 border-blue-600 bg-blue-50 text-blue-700";
+            } else if (ans !== undefined) {
+                if (ans === q.key) {
+                    btn.className = "w-full py-2 rounded-xl font-bold text-xs transition duration-150 flex items-center justify-center border border-emerald-500 bg-emerald-500 text-white";
+                } else {
+                    btn.className = "w-full py-2 rounded-xl font-bold text-xs transition duration-150 flex items-center justify-center border border-rose-500 bg-rose-500 text-white";
+                }
+            }
+        }
+
+        function updateProgressBar() {
+            const answeredCount = Object.keys(appState.answers).length;
+            progressText.textContent = `${answeredCount} / 60 Solved`;
+            const percent = (answeredCount / 60) * 100;
+            progressBarFill.style.width = `${percent}%`;
+        }
+
+        // RENDER CURRENT QUESTION CARD
+        function renderQuestion() {
+            const q = EXAM_ITEMS[appState.currentQuestionIndex];
+            const answeredOption = appState.answers[q.id];
+            const isAnswered = answeredOption !== undefined;
+
+            // Highlight dynamic states in side navigation
+            EXAM_ITEMS.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (btn) updateButtonState(btn, idx);
+            });
+
+            // Update UI elements
+            activeQuestionNum.textContent = q.id;
+            activeCategory.textContent = q.domain;
+            activeQuestionText.innerHTML = q.question;
+
+            activeOptionsContainer.innerHTML = "";
+
+            // Create buttons for options A, B, C, D
+            ["A", "B", "C", "D"].forEach(optKey => {
+                const optText = q.options[optKey];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "w-full p-4 rounded-2xl border text-left font-semibold transition duration-150 flex items-center justify-between text-slate-700 border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 active:scale-[0.99]";
+                
+                // Content of option with KaTeX support
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500 border border-slate-200 shrink-0 option-badge">${optKey}</span>
+                        <span class="text-sm md:text-base pt-0.5">${optText}</span>
+                    </div>
+                    <div class="status-icon shrink-0"></div>
+                `;
+
+                if (isAnswered) {
+                    btn.disabled = true;
+                    const badge = btn.querySelector(".option-badge");
+                    
+                    if (optKey === q.key) {
+                        // Correct Answer Style
+                        btn.className = "w-full p-4 rounded-2xl border text-left font-semibold flex items-center justify-between border-emerald-500 bg-emerald-50 text-emerald-800";
+                        badge.className = "w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-xs font-bold text-white shrink-0";
+                        btn.querySelector(".status-icon").innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                    } else if (optKey === answeredOption) {
+                        // User selected wrong answer
+                        btn.className = "w-full p-4 rounded-2xl border text-left font-semibold flex items-center justify-between border-rose-500 bg-rose-50 text-rose-800";
+                        badge.className = "w-8 h-8 rounded-lg bg-rose-500 flex items-center justify-center text-xs font-bold text-white shrink-0";
+                        btn.querySelector(".status-icon").innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+                    } else {
+                        // Neutral State
+                        btn.className = "w-full p-4 rounded-2xl border text-left font-semibold flex items-center justify-between border-slate-100 bg-slate-50/50 text-slate-400";
+                        badge.className = "w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0";
+                    }
+                } else {
+                    // Click handler to register answer
+                    btn.addEventListener("click", () => {
+                        registerAnswer(q.id, optKey);
+                    });
+                }
+
+                activeOptionsContainer.appendChild(btn);
+            });
+
+            // Handle Explanations Panel Visibility
+            if (isAnswered) {
+                explanationBox.classList.remove("hidden");
+                expEn.innerHTML = q.exp_en;
+                expAm.innerHTML = q.exp_am;
+            } else {
+                explanationBox.classList.add("hidden");
+            }
+
+            // Adjust navigation buttons labels
+            const skipBtn = document.getElementById("btn-quiz-skip");
+            const skipBtnText = document.getElementById("btn-quiz-skip-text");
+            if (appState.currentQuestionIndex === EXAM_ITEMS.length - 1) {
+                skipBtnText.textContent = "Review / Submit";
+                skipBtn.className = "px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition flex items-center gap-2 shadow-sm shadow-indigo-500/10";
+            } else {
+                skipBtnText.textContent = isAnswered ? "Next Question" : "Skip Question";
+                skipBtn.className = "px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition flex items-center gap-2 shadow-sm";
+            }
+
+            const backBtn = document.getElementById("btn-quiz-back");
+            if (appState.currentQuestionIndex === 0) {
+                backBtn.disabled = true;
+                backBtn.classList.add("opacity-50", "cursor-not-allowed");
+            } else {
+                backBtn.disabled = false;
+                backBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            }
+
+            // Render math objects using KaTeX
+            setTimeout(() => {
+                if (typeof renderMathInElement === "function") {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            }, 50);
+        }
+
+        // REGISTER ANSWER
+        function registerAnswer(questionId, selectedOption) {
+            stopSpeaking();
+            appState.answers[questionId] = selectedOption;
+            
+            // Instant diagnostic voiceover trigger
+            const q = EXAM_ITEMS.find(item => item.id === questionId);
+            const isCorrect = selectedOption === q.key;
+            
+            let responseAudio = isCorrect ? "Excellent! That is correct. " : "That is incorrect. The correct answer was " + q.key + ". ";
+            responseAudio += "Here is the summary explanation. " + q.exp_en;
+
+            // Update UI elements instantly
+            renderQuestion();
+            updateProgressBar();
+            speakText(responseAudio);
+        }
+
+        // STEP ACTIONS
+        document.getElementById("btn-quiz-back").addEventListener("click", () => {
+            if (appState.currentQuestionIndex > 0) {
+                stopSpeaking();
+                appState.currentQuestionIndex--;
+                renderQuestion();
+            }
+        });
+
+        document.getElementById("btn-quiz-skip").addEventListener("click", () => {
+            stopSpeaking();
+            if (appState.currentQuestionIndex < EXAM_ITEMS.length - 1) {
+                appState.currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                triggerSubmissionConfirm();
+            }
+        });
+
+        document.getElementById("btn-quiz-trigger-submit").addEventListener("click", triggerSubmissionConfirm);
+
+        // TRIGGER CONFIRMATION MODAL BEFORE GRADING LOCKS
+        function triggerSubmissionConfirm() {
+            stopSpeaking();
+            const answeredCount = Object.keys(appState.answers).length;
+            const unansweredCount = 60 - answeredCount;
+
+            if (unansweredCount > 0) {
+                modalConfirmBody.innerHTML = `You have addressed <strong class="text-indigo-600">${answeredCount} items</strong> out of 60. There are still <strong class="text-rose-600">${unansweredCount} unvisited or skipped items</strong> remaining.`;
+                modalUnansweredWarning.innerHTML = `
+                    <div class="font-semibold text-slate-700 mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Crucial Warning:
+                    </div>
+                    <div>Unsubmitted questions will be scored as zero points. We highly recommend selecting an answer option for all questions to optimize accuracy.</div>
+                `;
+            } else {
+                modalConfirmBody.innerHTML = `Brilliant! You have successfully resolved all <strong class="text-emerald-600">60 items</strong>.`;
+                modalUnansweredWarning.innerHTML = `
+                    <div class="text-emerald-700 font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check"></i> Complete Verification Approved!
+                    </div>
+                `;
+            }
+
+            modalConfirm.classList.remove("hidden");
+        }
+
+        document.getElementById("btn-modal-cancel").addEventListener("click", () => {
+            modalConfirm.classList.add("hidden");
+        });
+
+        document.getElementById("btn-modal-confirm").addEventListener("click", () => {
+            modalConfirm.classList.add("hidden");
+            evaluateExamResults();
+        });
+
+        // AUTO-GRADING MATHEMATICS ALGORITHM
+        function evaluateExamResults() {
+            appState.isExamSubmitted = true;
+            stopSpeaking();
+
+            let score = 0;
+            // Topic structures mappings
+            const domains = {
+                "Prerequisites": { correct: 0, total: 12, title: "Grade 7 Prerequisites Framework" },
+                "Unit1": { correct: 0, total: 8, title: "Unit 1: Rational Numbers" },
+                "Unit2": { correct: 0, total: 8, title: "Unit 2: Squares, Roots, Cubes & Cube Roots" },
+                "Unit3": { correct: 0, total: 8, title: "Unit 3: Linear Equations & Inequalities" },
+                "Unit4": { correct: 0, total: 8, title: "Unit 4: Similarity of Figures" },
+                "Unit5": { correct: 0, total: 8, title: "Unit 5: Geometric Theorems & Vectors" },
+                "Unit6": { correct: 0, total: 8, title: "Unit 6: Data Handling" }
+            };
+
+            EXAM_ITEMS.forEach(q => {
+                const userAns = appState.answers[q.id];
+                const isCorrect = userAns === q.key;
+                if (isCorrect) score++;
+
+                // Map topic performance stats
+                if (q.id <= 12) {
+                    if (isCorrect) domains.Prerequisites.correct++;
+                } else if (q.id <= 20) {
+                    if (isCorrect) domains.Unit1.correct++;
+                } else if (q.id <= 28) {
+                    if (isCorrect) domains.Unit2.correct++;
+                } else if (q.id <= 36) {
+                    if (isCorrect) domains.Unit3.correct++;
+                } else if (q.id <= 44) {
+                    if (isCorrect) domains.Unit4.correct++;
+                } else if (q.id <= 52) {
+                    if (isCorrect) domains.Unit5.correct++;
+                } else {
+                    if (isCorrect) domains.Unit6.correct++;
+                }
+            });
+
+            const percent = Math.round((score / 60) * 100);
+
+            // Populate dashboard
+            document.getElementById("results-score-count").textContent = score;
+            const progressCircle = document.getElementById("svg-score-circle");
+            // Dash circumference is 351.8 (2 * pi * r(56) = 351.8)
+            const offset = 351.8 - (351.8 * percent) / 100;
+            progressCircle.style.strokeDashoffset = offset;
+            progressCircle.style.stroke = percent >= 75 ? "#10b981" : percent >= 50 ? "#3b82f6" : "#f43f5e";
+
+            // Badges assignments
+            const badge = document.getElementById("results-perf-badge");
+            let verbalRating = "";
+            if (percent >= 85) {
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800";
+                badge.textContent = "Excellent";
+                verbalRating = "Outstanding score! You have showcased mastery across all Grade 8 standards.";
+            } else if (percent >= 70) {
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800";
+                badge.textContent = "Very Good";
+                verbalRating = "Great job! Your performance demonstrates solid conceptual understanding.";
+            } else if (percent >= 50) {
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800";
+                badge.textContent = "Satisfactory";
+                verbalRating = "Decent result. Some specific curriculum domains still warrant focused reviews.";
+            } else {
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800";
+                badge.textContent = "Needs Attention";
+                verbalRating = "Review advised. Ensure you revisit the explanations in both English and Amharic to bolster comprehension.";
+            }
+
+            document.getElementById("badge-res-name").textContent = appState.studentName;
+            document.getElementById("badge-res-id").textContent = appState.studentId;
+            document.getElementById("badge-res-accuracy").textContent = `${percent}%`;
+            document.getElementById("badge-res-date").textContent = new Date().toLocaleString();
+
+            // Populate Topic Map bars
+            const domainsContainer = document.getElementById("domain-competency-container");
+            domainsContainer.innerHTML = "";
+            Object.keys(domains).forEach(key => {
+                const dom = domains[key];
+                const domPercent = Math.round((dom.correct / dom.total) * 100);
+                const barColor = domPercent >= 75 ? "bg-emerald-500" : domPercent >= 50 ? "bg-blue-500" : "bg-rose-500";
+                
+                domainsContainer.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-150 p-4 rounded-xl space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-extrabold text-slate-700">${dom.title}</span>
+                            <span class="font-black text-slate-800">${dom.correct} / ${dom.total} (${domPercent}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="${barColor} h-full" style="width: ${domPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Populate Comprehensive audit review cards
+            const auditContainer = document.getElementById("detailed-audit-review-container");
+            auditContainer.innerHTML = "";
+            EXAM_ITEMS.forEach(q => {
+                const userAns = appState.answers[q.id] || "No response";
+                const isCorrect = userAns === q.key;
+                
+                auditContainer.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border ${isCorrect ? 'border-emerald-100' : 'border-rose-100'} space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} flex items-center justify-center font-bold text-xs">
+                                    Q${q.id}
+                                </span>
+                                <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">${q.domain}</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-black px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
+                                    ${isCorrect ? 'Correct +1 Point' : 'Incorrect 0 Points'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="text-slate-800 font-semibold text-sm leading-relaxed">
+                            ${q.question}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-lg border ${q.key === 'A' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : userAns === 'A' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50/50 text-slate-500'}">
+                                <strong>A:</strong> ${q.options.A}
+                            </div>
+                            <div class="p-2.5 rounded-lg border ${q.key === 'B' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : userAns === 'B' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50/50 text-slate-500'}">
+                                <strong>B:</strong> ${q.options.B}
+                            </div>
+                            <div class="p-2.5 rounded-lg border ${q.key === 'C' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : userAns === 'C' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50/50 text-slate-500'}">
+                                <strong>C:</strong> ${q.options.C}
+                            </div>
+                            <div class="p-2.5 rounded-lg border ${q.key === 'D' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : userAns === 'D' ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50/50 text-slate-500'}">
+                                <strong>D:</strong> ${q.options.D}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-xs bg-slate-50 p-2.5 rounded-xl">
+                            <span class="text-slate-500 font-medium">Logged Answer: <strong class="text-slate-800 font-bold">${userAns}</strong></span>
+                            <span class="text-slate-300">|</span>
+                            <span class="text-slate-500 font-medium">Official Solution Key: <strong class="text-emerald-700 font-bold">${q.key}</strong></span>
+                        </div>
+
+                        <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-100 space-y-3">
+                            <div>
+                                <span class="text-[10px] bg-indigo-100 text-indigo-700 font-bold px-1.5 py-0.5 rounded">EN</span>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${q.exp_en}</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-200/60">
+                                <span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">AM</span>
+                                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${q.exp_am}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Transition screens
+            screenQuiz.classList.add("hidden");
+            screenResults.classList.remove("hidden");
+
+            // Final golden voice evaluation review reading
+            const readReview = `Congratulations ${appState.studentName}! You completed the exam. You scored ${score} out of 60, representing ${percent} percent. ${verbalRating}`;
+            speakText(readReview);
+
+            // Re-trigger math formatting in audits
+            setTimeout(() => {
+                if (typeof renderMathInElement === "function") {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            }, 100);
+        }
+
+        // RESET PORTAL
+        document.getElementById("btn-results-reset").addEventListener("click", () => {
+            stopSpeaking();
+            appState.answers = {};
+            appState.currentQuestionIndex = 0;
+            appState.isExamSubmitted = false;
+
+            screenResults.classList.add("hidden");
+            screenReg.classList.remove("hidden");
+        });
+
+        // TRANSMIT EMAIL ACTION PRESET
+        document.getElementById("btn-results-email").addEventListener("click", () => {
+            let score = 0;
+            EXAM_ITEMS.forEach(q => {
+                if (appState.answers[q.id] === q.key) score++;
+            });
+            const percent = Math.round((score / 60) * 100);
+
+            const emailTarget = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Grade 8 regional Model Exam results for ${appState.studentName} (${appState.studentId})`);
+            
+            // Generate simple report details
+            let bodyText = `Dear Teacher, \n\n`;
+            bodyText += `Here are my certified examination results for the Addis Ababa Regional Model Mathematics Assessment.\n\n`;
+            bodyText += `Student Name: ${appState.studentName}\n`;
+            bodyText += `Roll / Student ID: ${appState.studentId}\n`;
+            bodyText += `Verified Score: ${score} / 60 (${percent}%)\n`;
+            bodyText += `Date of Completion: ${new Date().toLocaleString()}\n\n`;
+            bodyText += `Domain breakdown:\n`;
+            
+            // Add custom review items
+            EXAM_ITEMS.forEach(q => {
+                const userChoice = appState.answers[q.id] || "No response";
+                bodyText += `Q${q.id}: ${userChoice === q.key ? 'Correct [1/1]' : 'Incorrect [0/1]'} (Selected: ${userChoice}, Answer: ${q.key})\n`;
+            });
+
+            bodyText += `\nThank you!\n`;
+
+            const mailtoLink = `mailto:${emailTarget}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            window.location.href = mailtoLink;
+        });
+
+        // Auto-compile math objects on load
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                if (typeof renderMathInElement === "function") {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
